@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bramblewick 🥧</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ============ TITLE ============ -->
+<div id="screen-title" class="screen">
+  <div class="title-card">
+    <div class="title-sky">
+      <h1>🏰 Bramblewick</h1>
+      <p class="tagline">The only thing under siege is the snack supply.</p>
+    </div>
+    <div class="title-actions">
+      <button id="btn-play" class="btn big">Play</button>
+      <button id="btn-mute" class="btn small">🔊 Sound</button>
+    </div>
+    <p class="credits">A cozy medieval tower defense · MVP slice</p>
+  </div>
+</div>
+
+<!-- ============ VILLAGE ============ -->
+<div id="screen-village" class="screen">
+  <div class="topbar">
+    <span class="pill">📦 <b id="v-supplies">0</b> Supplies</span>
+    <span class="pill">📜 <b id="v-blueprints">0</b> Blueprints</span>
+    <span class="spacer"></span>
+    <button id="btn-library" class="btn">📚 Library</button>
+    <button id="btn-scrapbook" class="btn">📖 Scrapbook</button>
+    <button id="btn-levels" class="btn accent">🗺️ Defend the Meadowlands</button>
+    <button id="btn-title" class="btn small">Title</button>
+  </div>
+  <div class="panel-wrap">
+    <h2>The Village of Bramblewick</h2>
+    <p class="hint">Spend Supplies to rebuild the village. Buildings unlock new towers and abilities.</p>
+    <div id="village-grid" class="card-grid"></div>
+  </div>
+</div>
+
+<!-- ============ LEVEL SELECT ============ -->
+<div id="screen-levels" class="screen">
+  <div class="topbar">
+    <button id="btn-back-village1" class="btn">← Village</button>
+    <span class="pill">⭐ <b id="l-stars">0</b>/27</span>
+    <span class="spacer"></span>
+    <span class="pill">🥨 Pantry snacks: 20 per level</span>
+  </div>
+  <div class="panel-wrap">
+    <h2 id="level-region-title">The Meadowlands</h2>
+    <p class="hint">Shoo the critters before they raid the pantry. Nobody gets hurt — just very dizzy.</p>
+    <div id="level-grid" class="card-grid"></div>
+  </div>
+</div>
+
+<!-- ============ LIBRARY ============ -->
+<div id="screen-library" class="screen">
+  <div class="topbar">
+    <button id="btn-back-village2" class="btn">← Village</button>
+    <span class="pill">📜 <b id="lib-blueprints">0</b> Blueprints</span>
+    <span class="spacer"></span>
+    <button id="btn-respec" class="btn small">↩️ Respec (free)</button>
+  </div>
+  <div class="panel-wrap">
+    <h2>The Library — Tower Research</h2>
+    <p class="hint">Spend Blueprints on permanent upgrades. Respec any time, no cost — theorycraft freely.</p>
+    <div id="research-wrap"></div>
+  </div>
+</div>
+
+<!-- ============ SCRAPBOOK ============ -->
+<div id="screen-scrapbook" class="screen">
+  <div class="topbar">
+    <button id="btn-back-village3" class="btn">← Village</button>
+    <span class="spacer"></span>
+    <span class="pill">🌙 <b id="sb-heroics">0</b> Midnight Raids</span>
+    <span class="pill">🎲 <b id="sb-dares">0</b> Dares won</span>
+  </div>
+  <div class="panel-wrap">
+    <h2>Pip's Critter Scrapbook</h2>
+    <p class="hint">Every critter Pip has ever shooed off the pantry, carefully (mostly accurately) catalogued.</p>
+    <div id="scrapbook-grid" class="card-grid"></div>
+    <div id="scrapbook-footer" class="scrapbook-footer"></div>
+  </div>
+</div>
+
+<!-- ============ GAME ============ -->
+<div id="screen-game" class="screen">
+  <div id="game-topbar">
+    <span class="pill">🪙 <b id="g-coins">0</b></span>
+    <span class="pill">🥨 <b id="g-snacks">20</b>/20</span>
+    <span class="pill">🌊 Wave <b id="g-wave">0</b>/<b id="g-wave-max">0</b></span>
+    <span class="pill" id="g-heroic-pill" style="display:none">🌙 <b id="g-heroic-rule-name"></b></span>
+    <span class="spacer"></span>
+    <div id="dare-card" class="dare-card hidden">
+      <span id="dare-text"></span>
+      <button id="dare-accept" class="btn small accent">Accept the dare!</button>
+    </div>
+    <button id="g-btn-wave" class="btn accent small">Start wave!</button>
+    <button id="g-btn-pause" class="btn small">⏸</button>
+    <button id="g-btn-speed" class="btn small">1×</button>
+    <button id="g-btn-quit" class="btn small">Leave</button>
+  </div>
+  <div id="game-canvas-wrap">
+    <canvas id="game-canvas" width="960" height="600"></canvas>
+    <div id="tower-panel" class="hidden">
+      <div id="tp-name"></div>
+      <div id="tp-info"></div>
+      <div id="tp-upgrades">
+        <button id="tp-upgrade" class="btn small accent"></button>
+        <button id="tp-upgrade2" class="btn small accent" style="display:none"></button>
+      </div>
+      <button id="tp-sell" class="btn small"></button>
+      <button id="tp-close" class="btn small">✕</button>
+    </div>
+  </div>
+  <div id="game-botbar">
+    <div id="build-cards"></div>
+    <span class="spacer"></span>
+    <button id="ab-hay" class="btn ability" title="Roll a haybale down the path, bowling critters backward">🌾 Haybale<span class="cd"></span></button>
+    <button id="ab-snack" class="btn ability" title="Toss a pretzel — nearby critters stop to nibble">🥨 Snack Toss<span class="cd"></span></button>
+  </div>
+</div>
+
+<!-- ============ DIALOGUE OVERLAY ============ -->
+<div id="dialogue" class="overlay hidden">
+  <div class="dialogue-box">
+    <canvas id="dlg-portrait" width="72" height="72"></canvas>
+    <div class="dlg-text">
+      <div id="dlg-name"></div>
+      <div id="dlg-line"></div>
+      <div class="dlg-buttons">
+        <button id="dlg-next" class="btn small accent">Next ➜</button>
+        <button id="dlg-skip" class="btn small">Skip</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ RESULTS OVERLAY ============ -->
+<div id="results" class="overlay hidden">
+  <div class="results-box">
+    <h2 id="res-title"></h2>
+    <div id="res-stars" class="stars"></div>
+    <div id="res-lines"></div>
+    <div class="res-buttons">
+      <button id="res-retry" class="btn">↻ Play again</button>
+      <button id="res-next" class="btn accent">Next level ➜</button>
+      <button id="res-map" class="btn">🗺️ Level select</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/sfx.js"></script>
+<script src="js/sprites.js"></script>
+<script src="js/data.js"></script>
+<script src="js/save.js"></script>
+<script src="js/game.js"></script>
+<script src="js/village.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
